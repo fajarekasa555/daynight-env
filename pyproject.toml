@@ -1,0 +1,17 @@
+[project]
+name = "daynight-classifier-api"
+version = "1.0.0"
+description = "FastAPI backend for the JS15 HOG day/night classifier"
+requires-python = "==3.12.*"
+dependencies = [
+    "fastapi[standard]",
+    "python-multipart",
+    "tensorflow-cpu==2.22.0",
+    "numpy==2.5.4",
+    "scikit-learn==1.9.1",
+    "scikit-image==0.26.0",
+    "opencv-python-headless==5.0.0.93",
+]
+
+[tool.fastapi]
+entrypoint = "backend.main:app"

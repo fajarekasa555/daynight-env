@@ -82,6 +82,26 @@ Ganti `day_night_model.h5` dan `scaler.pkl` di `deploy/`, sesuaikan fungsi `prep
 di `app.py` dengan preprocessing project Anda, dan sesuaikan `requirements.txt`.
 Dockerfile dan langkah deploy sama.
 
+## 6. Deploy backend FastAPI ke FastAPI Cloud
+
+Repo ini juga menyediakan backend FastAPI pada `backend/main.py`. File `pyproject.toml`
+di root repo mendeklarasikan dependensi dan entrypoint `backend.main:app`.
+
+Pada formulir GitHub FastAPI Cloud:
+
+- Pilih repo `fajarekasa555/daynight-env`.
+- App Name boleh `daynight-env`.
+- Kosongkan **Root Directory**, karena `pyproject.toml` berada di root repo.
+- Biarkan **Environment Variables** kosong; aplikasi tidak membutuhkan secret.
+
+Setelah deployment berhasil, cek `/health` dan gunakan `/docs` untuk mencoba endpoint
+`POST /predict` dengan field upload bernama `file`. Artefak model dan scaler tetap
+diambil dari folder `deploy/`. FastAPI Cloud akan membaca objek aplikasi dari
+`backend.main:app` melalui konfigurasi `[tool.fastapi]`.
+
+Backend FastAPI ini terpisah dari aplikasi Flask `deploy/app.py` yang digunakan untuk
+deployment Docker ke Hugging Face Spaces.
+
 ## Troubleshooting
 - **Push ditolak (file > 10 MB):** Git LFS belum aktif; jalankan `git lfs install`, pastikan `.gitattributes` ikut tersalin.
 - **Build error:** buka tab Logs di Space dan periksa versi library.
