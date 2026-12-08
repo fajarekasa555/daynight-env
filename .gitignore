@@ -1,0 +1,5 @@
+﻿.venv/
+report_assets/
+__pycache__/
+*.py[cod]
+Laporan_JS15_Pipeline_ML_Deployment_lengkap.docx
