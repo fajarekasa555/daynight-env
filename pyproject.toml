@@ -20,5 +20,11 @@ build-backend = "setuptools.build_meta"
 [tool.setuptools]
 packages = ["backend"]
 
+[tool.setuptools.package-data]
+backend = ["models/*.h5", "models/*.pkl"]
+
 [tool.fastapi]
+entrypoint = "backend.main:app"
+
+[tool.vercel]
 entrypoint = "backend.main:app"

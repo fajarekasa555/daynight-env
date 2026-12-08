@@ -95,8 +95,9 @@ Pada formulir GitHub FastAPI Cloud:
 - Biarkan **Environment Variables** kosong; aplikasi tidak membutuhkan secret.
 
 Setelah deployment berhasil, cek `/health` dan gunakan `/docs` untuk mencoba endpoint
-`POST /predict` dengan field upload bernama `file`. Artefak model dan scaler tetap
-diambil dari folder `deploy/`. FastAPI Cloud akan membaca objek aplikasi dari
+`POST /predict` dengan field upload bernama `file`. Backend memakai salinan model dan
+scaler dari `backend/models/` sebagai file Git biasa, karena integrasi Cloud tidak
+mengambil objek Git LFS dari `deploy/`. FastAPI Cloud akan membaca objek aplikasi dari
 `backend.main:app` melalui konfigurasi `[tool.fastapi]`.
 
 Backend FastAPI ini terpisah dari aplikasi Flask `deploy/app.py` yang digunakan untuk

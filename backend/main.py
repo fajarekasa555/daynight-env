@@ -38,9 +38,9 @@ def _install_keras_config_compatibility() -> None:
 _install_keras_config_compatibility()
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-DEPLOY_DIR = PROJECT_ROOT / "deploy"
-MODEL_PATH = DEPLOY_DIR / "day_night_model.h5"
-SCALER_PATH = DEPLOY_DIR / "scaler.pkl"
+MODEL_DIR = Path(__file__).resolve().parent / "models"
+MODEL_PATH = MODEL_DIR / "day_night_model.h5"
+SCALER_PATH = MODEL_DIR / "scaler.pkl"
 
 model = tf.keras.models.load_model(str(MODEL_PATH), compile=False)
 with SCALER_PATH.open("rb") as scaler_file:
